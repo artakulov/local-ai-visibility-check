@@ -14,7 +14,7 @@ Location: Elgin, IL · Niche: appliance repair · Generated: 2026-09-01
 | Spread between runs | 7.73 points |
 | Brand-question score (separate, not comparable) | 50% |
 
-Scoring: your site cited = 1.0, named without a link = 0.5, absent = 0. Answers given without a web search are excluded from the denominator, never counted as zero.
+Scoring: named with a link or phone number = 1.0, only named = 0.5, absent = 0. Answers given without a web search are excluded from the denominator, never counted as zero.
 
 Your runs varied by 7.73 points. Any future change smaller than that is noise, not movement.
 

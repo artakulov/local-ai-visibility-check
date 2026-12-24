@@ -44,7 +44,7 @@ Replace `{niche}`, `{area}`, `{service}`, `{company}`, `{competitor}`.
 
 ## Step 4. Score it
 
-For each answer: **1** your website is cited · **0.5** you are named, no link · **0** you are not there · **-** no web search, not measured.
+For each answer: **1** you are named with a link (to your website or profile) or a phone number · **0.5** you are only named · **0** you are not there · **-** no web search, not measured.
 
 | # | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|

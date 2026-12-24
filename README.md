@@ -50,6 +50,7 @@ Ask each printed question in your assistant, **three times, each in a new chat**
 | `web_search` | `true` if the assistant actually searched the web, `false` if it answered from memory |
 | `company_named` | `true` if your business is named in the answer |
 | `own_site_cited` | `true` if your own website is among the cited sources |
+| `contact_given` | `true` if the answer gives a link to your profile (Yelp, BBB, Google) or your phone number |
 | `named_businesses` | every business name in the answer, yours included |
 | `cited_domains` | every source domain the answer links to |
 
@@ -71,7 +72,7 @@ Note which assistant you used. A coding agent with web search is **not** the sam
 
 ## Scoring
 
-Per answer: **1.0** your site is cited, **0.5** you are named without a link, **0** you are absent, **not measured** if there was no web search.
+Per answer: **1.0** you are named with a link (to your website or profile) or a phone number, **0.5** you are only named, **0** you are absent, **not measured** if there was no web search.
 
 Score = sum of points / number of measured answers, as a percentage, unbranded questions only.
 

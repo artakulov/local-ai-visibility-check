@@ -23,7 +23,7 @@ Run a fixed question set through your web search, score the answers, produce a r
    - Use the services they **sell**, not their broad category. "Sub-Zero refrigerator repair" measures something real; "appliance repair" measures a category.
    - For a large metro, use the neighbourhood or district, not the whole city. A business in one district does not compete city-wide.
 2. `node scripts/build-prompts.js input.json --out results.json`
-3. For each question in `results.json`, run it through your web search **three times**, independently, in the language set in `input.json`. Fill every run slot: `web_search`, `company_named`, `own_site_cited`, `named_businesses`, `cited_domains`.
+3. For each question in `results.json`, run it through your web search **three times**, independently, in the language set in `input.json`. Fill every run slot: `web_search`, `company_named`, `own_site_cited`, `contact_given` (a link to the business's profile or its phone number is in the answer), `named_businesses`, `cited_domains`.
 4. `node scripts/score.js results.json --out report.md`
 5. Read the report to the user. Lead with the source map and who gets named instead of them: those are actionable. The score alone is not.
 
