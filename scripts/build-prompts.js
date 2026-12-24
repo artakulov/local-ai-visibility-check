@@ -55,6 +55,7 @@ const results = {
       web_search: null,
       company_named: null,
       own_site_cited: null,
+      contact_given: null,
       named_businesses: [],
       cited_domains: [],
     })),

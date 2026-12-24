@@ -21,11 +21,11 @@ const SEARCH = new Set(['google.com','bing.com','duckduckgo.com','search.yahoo.c
 const host = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase();
 const ownHost = host(d.input && d.input.website);
 
-/** score one run: 1.0 own site cited, 0.5 named only, 0 absent, null not measured */
+/** score one run: 1.0 own site cited or named with a link/phone number, 0.5 named only, 0 absent, null not measured */
 function scoreRun(r) {
   if (r.web_search === false) return null;
   if (r.company_named === null || r.company_named === undefined) return null;
-  if (r.own_site_cited === true) return 1;
+  if (r.own_site_cited === true || (r.company_named === true && r.contact_given === true)) return 1;
   return r.company_named === true ? 0.5 : 0;
 }
 
@@ -117,7 +117,7 @@ L.push(`| Not measured (no web search) | ${headline.not_measured} |`);
 L.push(`| Spread between runs | ${spread === null ? 'n/a' : spread + ' points'} |`);
 L.push(`| Brand-question score (separate, not comparable) | ${pct(brandedAvs.avs)} |`);
 L.push('');
-L.push('Scoring: your site cited = 1.0, named without a link = 0.5, absent = 0. Answers given without a web search are excluded from the denominator, never counted as zero.');
+L.push('Scoring: named with a link or phone number = 1.0, only named = 0.5, absent = 0. Answers given without a web search are excluded from the denominator, never counted as zero.');
 L.push('');
 if (spread !== null) L.push(`Your runs varied by ${spread} points. Any future change smaller than that is noise, not movement.`);
 L.push('');
